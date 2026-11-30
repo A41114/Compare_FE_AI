@@ -5,7 +5,7 @@ import { create, property } from 'lodash';
 import  { useRef } from 'react';
 import domtoimage from 'dom-to-image';
 import { getAuctionAnnouncement, createRealEstateService, settingRealEstateService, additionalInformationRealEstateService,
-    createRentalPropertyData, createRentalProperty,publicDateToFileService, getPublicDateFromFileService
+    createRentalPropertyData, createRentalProperty,publicDateToFileService, getPublicDateFromFileService, partnerToken
 } from '../services/userService';
 import './VnaPartnerTool.scss'
 import { REGISTER } from 'redux-persist';
@@ -82,6 +82,8 @@ class VnaPartnerTool extends Component {
             CN_NamDinh:false,
 
             publicDate:'',
+
+            vnaPartnerToken:localStorage.getItem('vnaPartnerToken') || '',
 
         }
         this.handleFileChange = this.handleFileChange.bind(this);
@@ -282,7 +284,7 @@ class VnaPartnerTool extends Component {
         })
         try {
             let res = await createRentalPropertyData(formData)
-            //console.log("Server trả về:", res.data);
+            console.log("Server trả về:", res.data);
             this.setState({
                 multipleProperty:res.data
             })
@@ -291,10 +293,17 @@ class VnaPartnerTool extends Component {
         }
     };
     createMultipleProperty = async()=>{
+        let resToken = await  partnerToken({
+            vnaPartnerToken : this.state.vnaPartnerToken
+        })
+        console.log('resToken: ',resToken)
         let res = await createRentalProperty({
             multipleProperty: this.state.multipleProperty
         })
         console.log('res: ',res.data)
+        if (res.errCode === 0) {
+            toast.success('Tạo tài sản thành công !', { autoClose: 3000 })
+        }
     }
 
     //search
@@ -880,7 +889,7 @@ class VnaPartnerTool extends Component {
             date1 = publicDate[1];
             date2 = publicDate[2];
         }
-        console.log('publicDate ',date1,date2);
+        // console.log('publicDate ',date1,date2);
         let res = await publicDateToFileService({
             rules_num: this.state.rules_num,
             CN_NamDinh: this.state.CN_NamDinh,
@@ -1384,14 +1393,18 @@ class VnaPartnerTool extends Component {
             testStt:testStt
         })
     }
+    handleSendVnaPartnerToken=()=>{
+        localStorage.setItem('vnaPartnerToken', this.state.vnaPartnerToken)
+        toast.success('Đã lưu token', { autoClose: 2000 })
+    }
     
     render() {
         
         // console.log('VnaPartnerTool states: ',this.state.propertyInfoFileExcel)
         // console.log('VnaPartnerTool states: ',this.state.multipleProperty?.[1]?.["Tên tài sản"])
         // console.log('VnaPartnerTool states: ',this.state.multipleProperty)
-        console.log('Chi nhánh Nam Định: ',this.state.CN_NamDinh)
-        console.log('publicDate: ',this.state.publicDate)
+        // console.log('Chi nhánh Nam Định: ',this.state.CN_NamDinh)
+        // console.log('publicDate: ',this.state.publicDate)
         
         return (
             <div className='container'>
@@ -1447,6 +1460,11 @@ class VnaPartnerTool extends Component {
                         <input type="file"onChange={this.handlePropertyNameFileChange} />
                     </div>
 
+                    <div className='token-container'>
+                        <label>Vna partner token: </label>
+                        <input onChange={(event)=>this.handleOnChangeInput(event,'vnaPartnerToken')} value={this.state.vnaPartnerToken}/>
+                        <button className='mul-create-btn'onClick={()=>this.handleSendVnaPartnerToken()}>Lưu</button>
+                    </div>
                     <div className='property-name-table'>
                         <label>Thông tin tài sản thuê (excel): </label>
                         <input type="file"onChange={this.handlePropertyInfoFileExcelChange} />

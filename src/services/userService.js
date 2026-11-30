@@ -70,14 +70,18 @@ const additionalInformationRealEstateService= (data)=>{
 } 
 
 const createRentalPropertyData= (data)=>{
+    console.log('createRentalPropertyData from FE: ', data)
     return axios.post('/api/create-rental-property-data',data, {
         headers: {
             "Content-Type": "multipart/form-data"
         }
     })
-} 
+}
 const createRentalProperty= (data)=>{
     return axios.post('/api/create-rental-property',data)
+}
+const partnerToken = (data)=>{
+    return axios.post('/api/partner-token',data)
 }
 
 const publicDateToFileService = (data)=>{
@@ -90,5 +94,5 @@ const getPublicDateFromFileService = ()=>{
 
 export{getAuctionAnnouncement,createNewCv,getAllCv,GetFollowlById,createNewRecruitment,sendMail,signup,login,chatboxStart,getMessagesByChatboxId,sendMessage,
     getAllAdminChatboxByAdminId,createRealEstateService, settingRealEstateService, additionalInformationRealEstateService, createRentalPropertyData, createRentalProperty,
-    publicDateToFileService, getPublicDateFromFileService
+    publicDateToFileService, getPublicDateFromFileService, partnerToken
 }
