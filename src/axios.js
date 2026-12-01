@@ -1,10 +1,16 @@
 import axios from 'axios';
-import _ from 'lodash';
+import { getBackendUrl } from './apiConfig';
 
 
 const instance = axios.create({
-    baseURL: process.env.REACT_APP_BACKEND_URL,
+    baseURL: getBackendUrl(),
     withCredentials: true
+});
+
+// Đọc lại URL mỗi request để thay đổi ở trang Tùy chọn có hiệu lực ngay
+instance.interceptors.request.use((config) => {
+    config.baseURL = getBackendUrl();
+    return config;
 });
 
 instance.interceptors.response.use(

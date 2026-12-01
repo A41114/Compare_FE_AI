@@ -2,6 +2,7 @@
 import React, { Component } from 'react';
 import { io } from 'socket.io-client';
 import { connect } from 'react-redux';
+import { getBackendUrl } from './apiConfig';
 import { chatboxStart,getMessagesByChatboxId,sendMessage, getAllAdminChatboxByAdminId } from './services/userService';
 class ChatBox extends Component {
   constructor(props) {
@@ -89,7 +90,7 @@ class ChatBox extends Component {
       
       this.setState({ chat_room_id: res.chat.id}, () => {
         // Tạo kết nối socket sau khi setState xong
-        this.socket = io('http://localhost:8080', {
+        this.socket = io(getBackendUrl(), {
           transports: ['websocket'],
           withCredentials: true,
         });
@@ -165,7 +166,7 @@ class ChatBox extends Component {
     
 
     // Tham gia socket room tương ứng
-    this.socket = io('http://localhost:8080', {
+    this.socket = io(getBackendUrl(), {
       transports: ['websocket'],
       withCredentials: true,
     });
