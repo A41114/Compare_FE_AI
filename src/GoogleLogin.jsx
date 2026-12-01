@@ -1,6 +1,7 @@
 // GoogleLogin.jsx
 import React, { useEffect } from "react";
 import axios from "axios";
+import { getBackendUrl } from "./apiConfig";
 
 // const client_id = "YOUR_GOOGLE_CLIENT_ID";
 // const redirect_uri = "http://localhost:3000/auth/google/callback";
@@ -44,7 +45,7 @@ const GoogleLogin = () => {
 
     // Gửi token về server để xác thực
     try {
-      const res = await axios.post("http://localhost:8080/api/auth/google", {
+      const res = await axios.post(`${getBackendUrl()}/api/auth/google`, {
         token: response.credential,
       });
       console.log("Server response:", res.data);

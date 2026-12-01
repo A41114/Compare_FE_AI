@@ -68,3 +68,21 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Chạy dưới dạng Chrome extension
+
+App có thể build thành Chrome extension (Manifest V3). Bấm icon extension sẽ mở app trong một tab mới.
+
+1. Cài thư viện: `npm install`
+2. Build, truyền địa chỉ backend đã host:
+   ```bash
+   REACT_APP_BACKEND_URL=https://<backend-da-host> npm run build:extension
+   ```
+   (Trên Windows PowerShell: `$env:REACT_APP_BACKEND_URL="https://<backend-da-host>"; npm run build:extension`)
+3. Mở `chrome://extensions`, bật **Developer mode**, chọn **Load unpacked** rồi chọn thư mục `build/`.
+
+Đổi địa chỉ backend mà không cần build lại: chuột phải icon extension → **Tùy chọn** (Options), nhập URL mới, bấm **Lưu**, rồi tải lại tab app.
+
+Ghi chú:
+- Router dùng hash (`index.html#/login`) vì extension không có server để rewrite đường dẫn.
+- Backend cần cho phép origin `chrome-extension://<id-extension>` trong CORS nếu dùng cookie (`withCredentials`), và cookie đăng nhập nên đặt `SameSite=None; Secure`.

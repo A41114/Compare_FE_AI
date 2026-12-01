@@ -1,11 +1,13 @@
 import { createStore, applyMiddleware, compose } from 'redux';
 import {thunk} from 'redux-thunk';
-import { createBrowserHistory } from 'history';
+import { createHashHistory } from 'history';
 import { createReduxHistoryContext } from 'redux-first-history';
 import { persistStore } from 'redux-persist';
 import createRootReducer from './store/reducers/rootReducer';
 
-export const browserHistory = createBrowserHistory();
+// Dùng hash history vì extension chạy từ chrome-extension://<id>/index.html,
+// không có server để rewrite đường dẫn như /login, /signup.
+export const browserHistory = createHashHistory();
 
 const {
   createReduxHistory,

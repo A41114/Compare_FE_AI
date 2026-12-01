@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Compare Đgts Vna",
+  "short_name": "Compare-Đgts",
+  "version": "0.1.0",
+  "description": "Công cụ so sánh tài sản đấu giá (Daugiavna) dạng Chrome extension.",
+  "icons": {
+    "48": "logo192.png",
+    "128": "logo192.png"
+  },
+  "action": {
+    "default_title": "Mở Compare Đgts Vna"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
